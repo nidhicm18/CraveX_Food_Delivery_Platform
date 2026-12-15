@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1>Order {{ o.number }}</h1>
+<p>{% for k,label in flow %}<span class="step {% if o.status == k %}done{% endif %}">{{ label }}</span>{% endfor %}</p><p>Current status: <strong>{{ o.get_status_display }}</strong></p>
+<table class="table" style="max-width:520px">{% for l in o.lines.all %}<tr><td>{{ l.qty }} × {{ l.name }}</td><td>₹{{ l.line_total }}</td></tr>{% endfor %}<tr><td>Subtotal</td><td>₹{{ o.subtotal }}</td></tr><tr><td>Discount</td><td>-₹{{ o.discount }}</td></tr><tr><td>Tax</td><td>₹{{ o.tax }}</td></tr><tr><td>Delivery</td><td>₹{{ o.delivery_fee }}</td></tr><tr class="fw-bold"><td>Total</td><td>₹{{ o.total }}</td></tr></table>
+<p>Payment: {{ o.payment.get_method_display }} — {{ o.payment.get_status_display }}</p><p>Deliver to: {{ o.address }}<br>{{ o.instructions }}</p>{% include 'orders/actions.html' %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h1>Restaurants{% if q %} for “{{ q }}”{% endif %}</h1>
+<form class="mb-3"><input type="hidden" name="q" value="{{ q }}"><label><input type="checkbox" class="form-check-input" name="veg" value="1" {% if request.GET.veg %}checked{% endif %} onchange="this.form.submit()"> Vegetarian options</label></form>
+<div class="row g-4">{% for r in page %}{% include 'restaurants/card.html' %}{% empty %}<p>No restaurants matched your search.</p>{% endfor %}</div>
+<div class="mt-4">{% if page.has_previous %}<a class="btn btn-outline-dark" href="?q={{ q }}&page={{ page.previous_page_number }}">Prev</a>{% endif %} {% if page.has_next %}<a class="btn btn-outline-dark" href="?q={{ q }}&page={{ page.next_page_number }}">Next</a>{% endif %}</div>{% endblock %}

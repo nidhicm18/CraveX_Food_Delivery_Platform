@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block content %}<h1>Checkout</h1><form method="post" class="col-md-6" data-once>{% csrf_token %}
+<label class="form-label">Delivery address</label><textarea name="address" class="form-control mb-3" required>{{ address }}</textarea>
+<label class="form-label">Delivery instructions</label><input name="instructions" class="form-control mb-3" maxlength="255">
+<label class="form-label">Payment</label><select name="method" class="form-select mb-3"><option value="cod">Cash on Delivery</option><option value="online">Online (pending manual confirmation unless gateway configured)</option></select>
+<button class="btn btn-crave" type="submit">Place order</button></form>{% endblock %}
